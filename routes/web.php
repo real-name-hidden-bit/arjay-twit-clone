@@ -9,13 +9,13 @@ Route::get('/', function () {
     return view('welcome');
 });
 
-// Dashboard (Default Breeze route - we keep it for now)
-Route::get('/dashboard', function () {
-    return view('dashboard');
-})->middleware(['auth', 'verified'])->name('dashboard');
-
 // Protected Routes (Requires Login)
 Route::middleware('auth')->group(function () {
+    
+    // Main Feed (Redirect dashboard to tweets)
+    Route::get('/dashboard', function () {
+        return redirect()->route('tweets.index');
+    })->name('dashboard');
     
     // Tweet Management Routes
     // This creates routes for: index, store, edit, update, destroy
